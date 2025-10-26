@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Assistant - Your Personal Medical Guide</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>AI Health Assistant</h1>
+                </div>
+                <p class="tagline">Describe your symptoms for AI-powered health insights</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome Message -->
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                <strong>👋 Hello! I'm your AI Health Assistant</strong>
+                                <p>Describe your symptoms and I'll help you understand possible health conditions. For example: "I have fever and headache since morning"</p>
+                            </div>
+                            <div class="message-time" id="currentTime"></div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Tips -->
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="quick-tips">
+                                <strong>💡 Try describing symptoms like:</strong>
+                                <div class="tip-buttons">
+                                    <button class="tip-btn" onclick="quickMessage('I have fever and headache since yesterday')">Fever & Headache</button>
+                                    <button class="tip-btn" onclick="quickMessage('Feeling tired with cough and body pain')">Tiredness & Cough</button>
+                                    <button class="tip-btn" onclick="quickMessage('Sore throat with runny nose and sneezing')">Sore Throat & Cold</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Describe your symptoms (e.g., I have fever and headache since morning)..."
+                            autocomplete="off"
+                        >
+                        <button id="sendButton" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                            Send
+                        </button>
+                    </div>
+                    <div class="input-actions">
+                        <button class="action-btn" onclick="clearChat()">
+                            <i class="fas fa-broom"></i>
+                            Clear Chat
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="info-panel">
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> How It Works</h3>
+                    <ul>
+                        <li>💬 Describe your symptoms in natural language</li>
+                        <li>🤖 AI analyzes and identifies patterns</li>
+                        <li>📋 Get possible health conditions</li>
+                        <li>🩺 Receive care suggestions</li>
+                        <li>⚡ Quick and easy to use</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-shield-alt"></i> Important Notice</h3>
+                    <div class="disclaimer">
+                        <p><strong>⚠️ AI Assistant for Information Only</strong></p>
+                        <p>This tool provides health insights but is not a substitute for professional medical advice, diagnosis, or treatment.</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-stethoscope"></i> Common Symptoms</h3>
+                    <div class="symptoms-list">
+                        <span class="symptom-tag">Fever</span>
+                        <span class="symptom-tag">Cough</span>
+                        <span class="symptom-tag">Headache</span>
+                        <span class="symptom-tag">Fatigue</span>
+                        <span class="symptom-tag">Body Pain</span>
+                        <span class="symptom-tag">Sore Throat</span>
+                        <span class="symptom-tag">Nausea</span>
+                        <span class="symptom-tag">Sneezing</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 AI Health Assistant. Built with ❤️ for better health awareness.</p>
+            <p class="footer-disclaimer">
+                <strong>Disclaimer:</strong> Always consult healthcare professionals for medical advice.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-robot fa-spin"></i>
+            <p>Analyzing your symptoms...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
